@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Four illustrated heists in Port Marzipan. Play as Shwimp, Catherine and Serena in a single-player cat caper."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%2308172b' stroke='%23ffd06a' stroke-width='2'/%3E%3Cpath fill='%23ffd06a' d='M20 3L24 16L37 20L24 24L20 37L16 24L3 20L16 16Z'/%3E%3C/svg%3E"
+    />
+    <title>The Ninth Life • Port Marzipan</title>
+    <style>
+      *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+      :root{--gold:#ffc55c;--ivory:#fff1c8;--night:#07162a}
+      body{margin:0;display:grid;place-items:center;background:#030913;color:var(--ivory);height:100vh;height:100dvh;font-family:Georgia,serif;overflow:hidden}
+      #stage{position:relative;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;isolation:isolate}
+      #world,canvas,#overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+      #overlay{pointer-events:none;z-index:3}
+      #overlay>*{pointer-events:auto}
+      button,input{cursor:pointer}
+      button{color:var(--ivory);background:#102338;border:.15cqw solid #d59846;box-shadow:0 .28cqw 0 #06101b;border-radius:.6cqw;font:bold 1.65cqw Georgia;padding:.75cqw 1.6cqw;min-height:3.8cqw;transition:filter .12s,transform .12s}
+      button:hover,button:focus-visible{filter:brightness(1.23);outline:solid .16cqw #ffecac;outline-offset:.2cqw;transform:translateY(-.16cqw)}
+      button:active{transform:translateY(.15cqw)}
+      .primary{color:#301c10;background:linear-gradient(#ffe896,#edab39);border-color:#ffe9ac;box-shadow:0 .3cqw 0 #8a4317, 0 .55cqw .8cqw #0007}
+      .title{position:absolute;top:0;bottom:0;width:48%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-left:2cqw;background:linear-gradient(90deg,#031022aa,transparent)}
+      .eyebrow{font:bold 1.1cqw Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
+      .title h1{text-align:center;font-size:7.3cqw;margin:.8cqw 0 1.4cqw;line-height:.83;letter-spacing:-.065em;text-transform:uppercase;text-shadow:0 .32cqw #a55827,0 .57cqw #021122;transform:rotate(-3deg);color:#ffebaf}
+      h1 i{font-size:2.8cqw;display:block;letter-spacing:.08em;line-height:1.35;text-transform:none}
+      .title h2{display:flex;align-items:center;gap:1cqw;width:30cqw;margin:.68cqw 0 .35cqw;font:italic 1.65cqw Georgia;color:#ffdc95;text-shadow:0 .1cqw .24cqw #031022}
+      .title h2:before,.title h2:after{content:"";flex:1;height:1px;background:#ffd88aab}
+      .title button{width:30cqw;min-height:3.55cqw;padding:.55cqw 1.1cqw;margin:.22cqw;font-size:1.64cqw}
+      .title .job{white-space:nowrap;display:flex;align-items:center;gap:.8cqw;padding-left:.3cqw;font-size:1.49cqw;background:linear-gradient(110deg,#19394e,#081427)}
+      .job b{width:3.1cqw;color:#ffce72;border-right:1px solid #987a50;font-size:1.35cqw}
+      .job span{margin-left:auto;color:#ffda87;font:700 1.22cqw Arial}
+      .job span[aria-hidden]{font:700 2.15cqw/.8 Georgia}
+      .title [data-act=options]{color:#fff4d7;font-size:1.49cqw;background:#0a1522bd;box-shadow:none;border-color:transparent;margin-top:.44cqw}
+      .shade{position:absolute;inset:0;display:grid;place-items:center;background:#020a18a8}
+      .card{width:53cqw;padding:2.3cqw 3cqw;text-align:center;background:radial-gradient(ellipse at top,#163d4a,#08182d 80%);border:.22cqw solid #ffcc72;outline:.1cqw solid #d29e50;outline-offset:-.72cqw;box-shadow:0 1cqw 5cqw #000a}
+      .card h2{font-size:3.25cqw;line-height:1.04;font-weight:normal;margin:.95cqw 0;color:#fff1be;letter-spacing:-.04em}
+      .card p,.card label{font:1.6cqw/1.38 Georgia;margin:1cqw auto;max-width:43cqw}
+      .card strong{color:#ffd371}.card button{margin:.5cqw .32cqw}.card label{display:flex;align-items:center;justify-content:space-between;margin:1cqw 3cqw}
+      input{accent-color:var(--gold);width:23cqw;min-height:2.55cqw;touch-action:none}
+      output{min-width:5cqw;text-align:right;font-variant-numeric:tabular-nums}
+      .card .keys{color:#ffdc95;font-size:1.4cqw}
+      .card .pace{justify-content:center;gap:.7cqw;cursor:pointer;margin:.8cqw 0}
+      .pace input{width:1.8cqw;margin:0}
+      .card button:focus-visible{outline:.2cqw solid white}
+
+      .paper{width:58cqw;background:#fff0c7;color:#201b1c;border-color:#201b1c;outline-color:#201b1c;transform:rotate(-1deg)}
+      .paper .eyebrow{color:#7a2819}.paper h2{color:#142038;font-weight:bold;border-block:.22cqw double;padding:.85cqw 0}
+      .paper p{margin:.8cqw auto}.paper strong{color:#842916}
+      #rotate{display:none}
+      @media(orientation:portrait){#rotate{display:block;position:fixed;top:7%;font:15px Georgia;color:#ffe2a2}}
+    </style>
+  </head>
+  <body>
+    <div id="rotate">Turn sideways for the best view.</div>
+    <main id="stage">
+      <div id="world"></div>
+      <div id="overlay">
+        <div class="shade"><div class="eyebrow">✦ &nbsp; Preparing the hideout… &nbsp; ✦</div></div>
+      </div>
+    </main>
+    <script>
+      /*PHASER*/
+    </script>
+    <script>
+      const art=/*ART*/;
+    </script>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

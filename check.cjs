@@ -6,7 +6,9 @@ const vm = require('node:vm');
 
 assert.deepEqual(fs.readdirSync('dist'), ['index.html'], 'Only the standalone game belongs on Pages');
 const html = fs.readFileSync('dist/index.html', 'utf8');
-assert.ok(html.includes(fs.readFileSync('vendor/Phaser-LICENSE.md', 'utf8')), 'Missing Phaser license');
+for (const notice of ['NOTICE.md', 'LICENSE', 'vendor/Phaser-LICENSE.md']) {
+  assert.ok(html.includes(fs.readFileSync(notice, 'utf8')), 'Missing notice: ' + notice);
+}
 assert.doesNotMatch(html, /\/\*(?:ART|GAME|PHASER|AQUARIUM|EXPRESS|OPERA)\*\/|<script\s+src=|<link\s+rel="stylesheet"/i);
 const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi), m => m[1].trim());
 assert.equal(scripts.length, 3);
@@ -28,4 +30,4 @@ for (const name of names) {
   const bytes = Buffer.from(data.slice(data.indexOf(',') + 1), 'base64');
   assert.ok(original.length && bytes.equals(original), 'Bad embedded asset: ' + name);
 }
-console.log('Verified the four heists, Phaser notice and all 22 embedded media files.');
+console.log('Verified the four heists, license and rights notices, and all 22 embedded media files.');

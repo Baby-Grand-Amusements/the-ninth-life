@@ -15,6 +15,7 @@ for (const chapter of ['aquarium', 'express', 'opera']) {
 }
 const phaser = '/*' + read('vendor/Phaser-LICENSE.md') + '*/\n' + read('vendor/phaser.min.js');
 const html = read('src/index.html')
+  .replace('<!-- NOTICES -->', () => '<!--\n' + read('NOTICE.md') + '\n' + read('LICENSE') + '-->')
   .replace('/*PHASER*/', () => phaser.replace(/<\/script/gi, '<\\/script'))
   .replace('/*ART*/', () => JSON.stringify(media))
   .replace('/*GAME*/', () => game);

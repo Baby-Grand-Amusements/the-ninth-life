@@ -1,8 +1,8 @@
 {
   "name": "the-ninth-life",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Four illustrated cat heists in Port Marzipan. A single-player browser game built with Phaser 3.",
   "repository": "github:dills122/the-ninth-life",
   "homepage": "https://dills122.github.io/the-ninth-life/",

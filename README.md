@@ -1,6 +1,6 @@
 # The Ninth Life
 
-**[Play in your browser](https://dills122.github.io/the-ninth-life/)** · [Pages deployments](https://github.com/dills122/the-ninth-life/actions/workflows/pages.yml)
+**[Play in your browser](https://dills122.github.io/the-ninth-life/)** · [Download for offline play](https://github.com/dills122/the-ninth-life/releases/latest/download/the-ninth-life.html) · [Pages deployments](https://github.com/dills122/the-ninth-life/actions/workflows/pages.yml)
 
 Shwimp has a business plan. Catherine has an alibi. Serena has a rocket-powered handcar.
 
@@ -17,7 +17,7 @@ A single-player browser caper through four nights in Port Marzipan. Play the hei
 
 ## Play offline
 
-Save the [game](https://dills122.github.io/the-ninth-life/) as **HTML only** or build the same file from source. All the scripts, illustrations and music are embedded, so you can open it offline without a local server. On a phone, turn the screen sideways.
+Download [the-ninth-life.html](https://github.com/dills122/the-ninth-life/releases/latest/download/the-ninth-life.html) and open it in your browser. All the scripts, illustrations and music are embedded, so you can open it offline without a local server. On a phone, turn the screen sideways.
 
 ## Controls
 
@@ -79,7 +79,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run check
 ```
 
-Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edits. The check script compiles the embedded scripts, compares the packaged media with the source files and checks for the Phaser license.
+Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edits. The check script compiles the embedded scripts, compares the packaged media with the source files and verifies the bundled licenses and rights notice.
 
 ## Project guide
 
@@ -90,8 +90,10 @@ Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edi
 
 [GitHub Actions](.github/workflows/pages.yml) checks pull requests to `main`. Pushes to `main` and manual runs on that branch deploy the contents of `dist/` to GitHub Pages.
 
-## Credits
+## License and credits
 
-Built with [Phaser 3.90.0](https://phaser.io/). The [Phaser MIT license](vendor/Phaser-LICENSE.md) covers the included engine. The game’s own code, illustrations, music, characters and story are separate from that license.
+The [MIT license](LICENSE) covers the original game code, sound effect code and build tools. Artwork, character designs, screenshots, music, story and dialogue are excluded. See the [rights notice](NOTICE.md) for details.
+
+[Phaser 3.90.0](https://phaser.io/) ships under its [own MIT license](vendor/Phaser-LICENSE.md). The offline game includes both licenses and the rights notice.
 
 The illustrations were made with OpenAI image generation and the instrumental theme with OpenAI Sound. The game uses the Web Audio API for sound effects.

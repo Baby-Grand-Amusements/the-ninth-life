@@ -785,6 +785,7 @@ function aquariumFinish() {
       '</strong></p>',
     button('rail', 'Midnight Express  ›', true) + button('dive', 'Play again') + button('new', 'Hideout')
   );
+  post('aquarium', score);
 }
 function aquaClick(x, y) {
   if (room === 'parlor') {

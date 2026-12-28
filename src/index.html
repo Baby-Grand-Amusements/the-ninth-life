@@ -53,8 +53,16 @@
       .paper{width:58cqw;background:#fff0c7;color:#201b1c;border-color:#201b1c;outline-color:#201b1c;transform:rotate(-1deg)}
       .paper .eyebrow{color:#7a2819}.paper h2{color:#142038;font-weight:bold;border-block:.22cqw double;padding:.85cqw 0}
       .paper p{margin:.8cqw auto}.paper strong{color:#842916}
+      .wide{width:90cqw}
+      .shade:has(score-panel[waiting]){visibility:hidden}
+      score-panel{--score-font:Georgia,serif;--score-size:1.45cqw;--score-text:#201b1c;--score-muted:#6b5140;--score-surface:#fff0c7;--score-line:#cdb68a;--score-accent:#842916;--score-on-accent:#fff0c7;--score-radius:.6cqw;--score-gap:1.1cqw}
+      score-panel::part(content){align-self:center}
+      score-panel::part(scores){padding-left:2cqw;border-left:.1cqw solid #201b1c}
+      score-panel::part(box){padding:0;border:0}
+      score-panel::part(title){color:#142038}
+      score-panel::part(me){background:#ffdf9a}
       #rotate{display:none}
-      @media(orientation:portrait){#rotate{display:block;position:fixed;top:7%;font:15px Georgia;color:#ffe2a2}}
+      @media(orientation:portrait){#rotate{display:block;position:fixed;top:7%;font:15px Georgia;color:#ffe2a2}#stage:has(.wide){overflow:visible}}
     </style>
   </head>
   <body>
@@ -67,6 +75,9 @@
     </main>
     <script>
       /*PHASER*/
+    </script>
+    <script>
+      /*SCORECADE*/
     </script>
     <script>
       const art=/*ART*/;

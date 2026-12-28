@@ -171,6 +171,24 @@
     ['rail', 'Midnight Express', 'railBest'],
     ['opera', 'Royal Opera', 'operaBest'],
   ];
+  // Each heist has a scoreboard, kept in this browser. Without Scorecade the game plays as it always did.
+  const scores = window.Scorecade?.createScores({
+    game: 'dills122-the-ninth-life',
+    // With the best from before there was a board, so that a lower score isn't called a new one.
+    boards: Object.fromEntries(
+      heists.map(([id, name, key]) => [id, { name, best: Number(read(key)) }]),
+    ),
+  });
+  let run;
+  // Prints the heist's scoreboard beside the story in the Gazette.
+  function post(heist, points) {
+    if (!run) return;
+    run.finish({ [heist]: points });
+    const paper = overlay.querySelector('.paper');
+    paper.classList.add('wide');
+    paper.innerHTML =
+      '<score-panel board="' + heist + '" layout="side">' + paper.innerHTML + '</score-panel>';
+  }
   function title() {
     stop();
     room = modal = 'title';
@@ -387,10 +405,12 @@
         button('new', 'Play again') +
         button('title', 'Title screen')
     );
+    post('hotel', score);
   }
   function command(a) {
     audio();
     tone(470, 650, 0.12);
+    if (['new', 'hotel', 'dive', 'departRail', 'curtain'].includes(a)) run = scores?.start();
     if (a === 'title' || (a === 'resume' && room === 'title')) return title();
     if (a === 'new') {
       start();

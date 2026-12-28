@@ -68,11 +68,11 @@ After three mishaps in an act, take a short intermission. The retry keeps your c
 
 ## Scoring and saves
 
-The hotel has three hidden golden fish across the hideout, lobby and ballroom. The aquarium has three in the jellyfish gallery. The train has three on the roof. The opera awards up to three for perfect scenes. Each chapter has its own best score. Look for a star and your best score beside each completed job on the title screen. Scores, timing and volume settings stay in local browser storage when available. Reloading starts a new session.
+The hotel has three hidden golden fish across the hideout, lobby and ballroom. The aquarium has three in the jellyfish gallery. The train has three on the roof. The opera awards up to three for perfect scenes. Each chapter has its own best score. Look for a star and your best score beside each completed job on the title screen. The Gazette at the end of a heist shows that heist’s scoreboard for today, this week and all time. Add a name to join it, or skip it. Scores, names, timing and volume settings stay in local browser storage when available. Reloading starts a new session.
 
 ## Build from source
 
-Use Node.js 22 and npm. The project includes Phaser and all game assets. No API keys or external services are required.
+Use Node.js 22 and npm. The project includes Phaser, Scorecade and all game assets. No API keys or external services are required.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -86,7 +86,7 @@ Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edi
 - [src/index.html](src/index.html) contains the page template and the menu styles.
 - [src/game.js](src/game.js) runs the Phaser scene, hideout, hotel, controls, animation and sound effects.
 - [aquarium.js](src/aquarium.js), [express.js](src/express.js) and [opera.js](src/opera.js) contain the other three heists.
-- [build.cjs](build.cjs) embeds the chapters, Phaser, [artwork](art/) and [theme music](audio/) in a single HTML file.
+- [build.cjs](build.cjs) embeds the chapters, Phaser, Scorecade, [artwork](art/) and [theme music](audio/) in a single HTML file.
 
 [GitHub Actions](.github/workflows/pages.yml) checks pull requests to `main`. Pushes to `main` and manual runs on that branch deploy the contents of `dist/` to GitHub Pages.
 
@@ -94,6 +94,6 @@ Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edi
 
 The [MIT license](LICENSE) covers the original game code, sound effect code and build tools. Artwork, character designs, screenshots, music, story and dialogue are excluded. See the [rights notice](NOTICE.md) for details.
 
-[Phaser 3.90.0](https://phaser.io/) ships under its [own MIT license](vendor/Phaser-LICENSE.md). The offline game includes both licenses and the rights notice.
+[Phaser 3.90.0](https://phaser.io/) ships under its [own MIT license](vendor/Phaser-LICENSE.md), and so does [Scorecade 0.1.0-beta.1](https://github.com/dills122/scorecade), which draws the [scoreboards](vendor/Scorecade-LICENSE.md). The offline game includes all three licenses and the rights notice.
 
 The illustrations were made with OpenAI image generation and the instrumental theme with OpenAI Sound. The game uses the Web Audio API for sound effects.

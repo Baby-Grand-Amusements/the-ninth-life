@@ -137,6 +137,7 @@ function railFinish() {
       button('new', 'Hideout') +
       button('title', 'Title screen')
   );
+  post('rail', points);
 }
 function railClick(x, y) {
   if (R.ending) return;

@@ -14,9 +14,11 @@ for (const chapter of ['aquarium', 'express', 'opera']) {
   game = game.replace('/*' + chapter.toUpperCase() + '*/', () => read('src/' + chapter + '.js'));
 }
 const phaser = '/*' + read('vendor/Phaser-LICENSE.md') + '*/\n' + read('vendor/phaser.min.js');
+const scorecade = '/*' + read('vendor/Scorecade-LICENSE.md') + '*/\n' + read('vendor/scorecade.js');
 const html = read('src/index.html')
   .replace('<!-- NOTICES -->', () => '<!--\n' + read('NOTICE.md') + '\n' + read('LICENSE') + '-->')
   .replace('/*PHASER*/', () => phaser.replace(/<\/script/gi, '<\\/script'))
+  .replace('/*SCORECADE*/', () => scorecade.replace(/<\/script/gi, '<\\/script'))
   .replace('/*ART*/', () => JSON.stringify(media))
   .replace('/*GAME*/', () => game);
 fs.mkdirSync(file('dist'), { recursive: true });

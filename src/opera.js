@@ -150,6 +150,7 @@ function nextAct() {
         '</strong></p>',
       button('curtain', 'Play again', true) + button('new', 'Hideout') + button('title', 'Title screen')
     );
+    post('opera', points);
   }
 }
 function operaStep(dt) {

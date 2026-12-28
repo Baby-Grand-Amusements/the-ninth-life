@@ -174,15 +174,15 @@
   // Each heist has a scoreboard, kept in this browser. Without Scorecade the game plays as it always did.
   const scores = window.Scorecade?.createScores({
     game: 'dills122-the-ninth-life',
-    boards: Object.fromEntries(heists.map(([id, name]) => [id, { name }])),
-    // The Gazette prints the game's own best, which can be older and higher than the board's.
-    text: { newBest: 'Your best on this board!' },
+    // With the best from before there was a board, so that a lower score isn't called a new one.
+    boards: Object.fromEntries(
+      heists.map(([id, name, key]) => [id, { name, best: Number(read(key)) }]),
+    ),
   });
   let run;
   // Prints the heist's scoreboard beside the story in the Gazette.
   function post(heist, points) {
     if (!run) return;
-    // Before the panel is on the page, or it opens with the last heist's scores and changes while you look.
     run.finish({ [heist]: points });
     const paper = overlay.querySelector('.paper');
     paper.classList.add('wide');

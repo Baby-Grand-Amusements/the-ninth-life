@@ -94,6 +94,6 @@ Open `dist/index.html` in your browser. Use `npm run build` to rebuild after edi
 
 The [MIT license](LICENSE) covers the original game code, sound effect code and build tools. Artwork, character designs, screenshots, music, story and dialogue are excluded. See the [rights notice](NOTICE.md) for details.
 
-[Phaser 3.90.0](https://phaser.io/) ships under its [own MIT license](vendor/Phaser-LICENSE.md), and so does [Scorecade 0.1.0-beta.1](https://github.com/dills122/scorecade), which draws the [scoreboards](vendor/Scorecade-LICENSE.md). The offline game includes all three licenses and the rights notice.
+[Phaser 3.90.0](https://phaser.io/) ships under its [own MIT license](vendor/Phaser-LICENSE.md), and so does [Scorecade 0.1.0-beta.3](https://github.com/dills122/scorecade), which draws the [scoreboards](vendor/Scorecade-LICENSE.md). The offline game includes all three licenses and the rights notice.
 
 The illustrations were made with OpenAI image generation and the instrumental theme with OpenAI Sound. The game uses the Web Audio API for sound effects.

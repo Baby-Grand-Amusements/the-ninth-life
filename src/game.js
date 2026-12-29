@@ -171,9 +171,11 @@
     ['rail', 'Midnight Express', 'railBest'],
     ['opera', 'Royal Opera', 'operaBest'],
   ];
-  // Each heist has a scoreboard, kept in this browser. Without Scorecade the game plays as it always did.
+  // Each heist has a public scoreboard. Without Scorecade the game plays as it always did.
   const scores = window.Scorecade?.createScores({
     game: 'dills122-the-ninth-life',
+    url: 'https://scores.shwimp.dev',
+    savedAs: 'shwimp-scores:v1', // one name for every game that shares these scoreboards
     // With the best from before there was a board, so that a lower score isn't called a new one.
     boards: Object.fromEntries(
       heists.map(([id, name, key]) => [id, { name, best: Number(read(key)) }]),
@@ -187,7 +189,7 @@
     const paper = overlay.querySelector('.paper');
     paper.classList.add('wide');
     paper.innerHTML =
-      '<score-panel board="' + heist + '" layout="side">' + paper.innerHTML + '</score-panel>';
+      '<score-panel compact board="' + heist + '" layout="side">' + paper.innerHTML + '</score-panel>';
   }
   function title() {
     stop();

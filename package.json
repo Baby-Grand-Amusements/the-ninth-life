@@ -5,7 +5,7 @@
   "license": "MIT",
   "description": "Four illustrated cat heists in Port Marzipan. A single-player browser game built with Phaser 3.",
   "repository": "github:dills122/the-ninth-life",
-  "homepage": "https://dills122.github.io/the-ninth-life/",
+  "homepage": "https://baby-grand-amusements.github.io/the-ninth-life/",
   "scripts": {
     "build": "node build.cjs",
     "check": "node --check build.cjs && node --check src/game.js && node --check src/aquarium.js && node --check src/express.js && node --check src/opera.js && npm run build && node check.cjs"

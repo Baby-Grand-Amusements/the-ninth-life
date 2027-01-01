@@ -1,12 +1,12 @@
 # The Ninth Life
 
-**[Play in your browser](https://dills122.github.io/the-ninth-life/)** · [Download for offline play](https://github.com/dills122/the-ninth-life/releases/latest/download/the-ninth-life.html) · [Pages deployments](https://github.com/dills122/the-ninth-life/actions/workflows/pages.yml)
+**[Play in your browser](https://baby-grand-amusements.github.io/the-ninth-life/)** · [Download for offline play](https://github.com/dills122/the-ninth-life/releases/latest/download/the-ninth-life.html) · [Pages deployments](https://github.com/dills122/the-ninth-life/actions/workflows/pages.yml)
 
 Shwimp has a business plan. Catherine has an alibi. Serena has a rocket-powered handcar.
 
 A single-player browser caper through four nights in Port Marzipan. Play the heists in order to follow the trail, or pick any job from the title screen. Each one takes a few minutes.
 
-[![Shwimp, Catherine and Serena on the rooftops of Port Marzipan](docs/title.jpg)](https://dills122.github.io/the-ninth-life/)
+[![Shwimp, Catherine and Serena on the rooftops of Port Marzipan](docs/title.jpg)](https://baby-grand-amusements.github.io/the-ninth-life/)
 
 | Heist | The job |
 | --- | --- |
